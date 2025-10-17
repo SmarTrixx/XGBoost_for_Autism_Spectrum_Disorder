@@ -1,0 +1,87 @@
+
+============================================================
+AUTISM SUPPORT PREDICTIVE MODELING
+============================================================
+Original dataset shape: (312, 24)
+/home/smartz/Desktop/ASD_Implementation/xgboost_pipeline2.py:54: FutureWarning: Downcasting behavior in `replace` is deprecated and will be removed in a future version. To retain the old behavior, explicitly call `result.infer_objects(copy=False)`. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  .replace({"Yes": 1, "No": 0, "Don't know": 2, "Don’t know": 2})
+Final dataset shape: (312, 33)
+Target distribution:
+IEP_Implemented
+0     44
+1    139
+2     53
+3     63
+4     13
+Name: count, dtype: int64
+Target values: 0=Strongly Disagree, 1=Disagree, 2=Neutral, 3=Agree, 4=Strongly Agree
+
+Training set: (249, 33)
+Test set: (63, 33)
+
+==================================================
+OBJECTIVE (iii): XGBOOST FEATURE IMPORTANCE
+==================================================
+
+TOP 15 MOST IMPORTANT FEATURES FOR AUTISM SUPPORT:
+=======================================================
+Highest_Education_Postgraduate      | Importance: 0.0683
+Inclusion_Policy                    | Importance: 0.0661
+Learning_Resources_Available        | Importance: 0.0650
+Highest_Education_Secondary         | Importance: 0.0601
+Adapted_Learning_Env                | Importance: 0.0518
+Home_School_Strategy_Alignment      | Importance: 0.0514
+Daily_Routine_Consistency           | Importance: 0.0487
+School_Type_Special Education       | Importance: 0.0487
+Digital_Tools_Use                   | Importance: 0.0461
+Age_Group_50 and above              | Importance: 0.0386
+School_Type_Mainstream              | Importance: 0.0382
+Emotional_Stress                    | Importance: 0.0330
+Assistive_Tech_Used                 | Importance: 0.0315
+Relationship_to_Child_Teacher       | Importance: 0.0314
+Home_Learning_Participation         | Importance: 0.0291
+
+==================================================
+OBJECTIVE (iv): PREDICTIVE MODEL PERFORMANCE
+==================================================
+
+Model Accuracy: 0.635
+Cross-Validation Accuracy (5-fold): 0.581 (+/- 0.342)
+
+Detailed Classification Report:
+                   precision    recall  f1-score   support
+
+Strongly Disagree       0.60      0.33      0.43         9
+         Disagree       0.85      0.82      0.84        28
+          Neutral       0.50      0.73      0.59        11
+            Agree       0.46      0.46      0.46        13
+   Strongly Agree       0.00      0.00      0.00         2
+
+         accuracy                           0.63        63
+        macro avg       0.48      0.47      0.46        63
+     weighted avg       0.65      0.63      0.63        63
+
+
+==================================================
+MODEL INTERPRETATION & DECISION SUPPORT INSIGHTS
+==================================================
+
+Top 5 Most Influential Factors:
+1. Highest_Education_Postgraduate
+2. Inclusion_Policy
+3. Learning_Resources_Available
+4. Highest_Education_Secondary
+5. Adapted_Learning_Env
+
+✅ MODEL SAVED SUCCESSFULLY
+📊 Feature importance analysis completed
+
+📁 Files saved:
+   - asd_support_xgboost_model.pkl (Trained model)
+   - feature_encoders.pkl (Data encoders)
+   - feature_importance_results.pkl (Importance scores)
+
+DOMAIN IMPORTANCE ANALYSIS:
+Educational Factors: 0.234 (47.7%)
+Family Factors: 0.256 (52.3%)
+                                                                          
